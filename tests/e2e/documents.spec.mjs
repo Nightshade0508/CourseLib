@@ -64,7 +64,7 @@ test('double-clicking a word looks it up and adds it to 生词本', async ({ pag
   const card = page.locator('.aicard');
   await expect(card).toContainText('猫');
   await card.getByText('加入生词本').click();
-  await expect(card).toContainText('已加入');
+  await expect(card).toContainText('已在生词本');
   await page.keyboard.press('Escape');
   await page.keyboard.press('Control+k');
   await page.keyboard.type('生词本');

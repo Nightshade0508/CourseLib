@@ -6,8 +6,8 @@
 .ps-dot.idle{animation:none;background:var(--muted)}
 @keyframes ps-pulse{50%{opacity:.35;transform:scale(.8)}}
 .ps-bar{margin-top:10px}
-.ps-err{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
-.btn.sm{padding:6px 12px;font-size:12.5px}
+.ps-err{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+.btn.sm{padding:6px 12px;font-size:13px}
 .docbody p.zh.pend{min-height:1.4em;border-radius:6px;background:var(--rule-soft)}
 .docbody p.zh.pend.act{background:linear-gradient(90deg,var(--rule-soft) 0%,var(--rule) 50%,var(--rule-soft) 100%);background-size:200% 100%;animation:pend-sh 1.4s linear infinite}
 .docbody h2 .zh.pend.act{display:inline-block;min-width:6em;min-height:1em;border-radius:4px;background:var(--rule);animation:pend-sh 1.4s linear infinite}
@@ -38,7 +38,7 @@
 .tool-item .ic{width:16px;height:16px}
 .tool-item:hover{background:var(--rule-soft);color:var(--ink)}
 .tool-item.on{background:var(--accent-soft);color:var(--accent);font-weight:500}
-.ti-n{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ti-n{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .ni-p{display:block;height:2px;margin-top:6px;border-radius:2px;background:var(--rule);overflow:hidden;max-width:120px}
 .ni-p span{display:block;height:100%;background:var(--ink-2);opacity:.55;border-radius:2px}
 .ni-p.done span{background:var(--accent);opacity:1}
@@ -54,5 +54,5 @@
 .docbody .fig{margin:1.5em 0;text-align:center;position:relative}
 .docbody .fig img{max-width:100%;max-height:72vh;height:auto;border-radius:6px;background:var(--rule-soft);vertical-align:top}
 .docbody .fig.broken{display:none}
-.chip.chip-link{text-decoration:none;color:var(--ink-2);transition:color .15s var(--ease),border-color .15s var(--ease)}
-.chip.chip-link:hover{color:var(--accent);border-color:var(--accent)}
+.chip.chip-link{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.25em;color:var(--ink-2);transition:color .15s var(--ease),text-decoration-color .15s var(--ease)}
+.chip.chip-link:hover{color:var(--accent);text-decoration-color:currentColor}

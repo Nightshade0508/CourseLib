@@ -102,6 +102,7 @@ export function viewLibrary(pane){
       '<div class="lib-body"></div>'+
     '</div>';
   pane.classList.add('wide');
+  pane._enter=true;                      // cards rise in once, when the page opens
   var q=pane.querySelector('#lib-q'), t=0;
   q.addEventListener('input',function(){ clearTimeout(t); t=setTimeout(function(){ S.q=q.value.trim(); paint(pane); },120); });
   q.addEventListener('keydown',function(e){ if(e.key==='Escape'&&q.value){ e.stopPropagation(); q.value=''; S.q=''; paint(pane); } });
@@ -115,7 +116,8 @@ function paint(pane){
   var body=pane.querySelector('.lib-body'); if(!body) return;
   pane.querySelector('.lib-chips').innerHTML=chipsHtml();
   [].slice.call(pane.querySelectorAll('.lib-layout button')).forEach(function(b){ var on=b.dataset.layout===S.layout; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
-  body.className='lib-body '+(S.layout==='list'?'as-list':'as-grid');
+  body.className='lib-body '+(S.layout==='list'?'as-list':'as-grid')+(pane._enter?' enter':'');
+  pane._enter=false;
   body.innerHTML=bodyHtml();
   var sort=pane.querySelector('#lib-sort'); if(sort) sort.value=S.sort;
 }

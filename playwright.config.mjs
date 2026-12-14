@@ -15,6 +15,8 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}/`,
     viewport: { width: 1360, height: 900 },
     trace: 'off',
+    // a machine whose preinstalled Chromium is newer than this Playwright: PW_CHROMIUM=/path/to/chrome npm run test:e2e
+    launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {},
   },
   webServer: [
     {

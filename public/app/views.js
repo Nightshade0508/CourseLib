@@ -49,7 +49,7 @@ function viewHome(pane){
   h+='<div class="docbody vbody">';
   h+='<h2>Getting started<span class="zh">三步开始</span></h2><ol class="v-steps">'+
     '<li><b>AI 账号（可选）</b>：'+(acct?'已登录 '+esc(acct.label)+'。':'不登录也能用免费翻译和查词；登录后译文更准确，还能让 AI 解释段落、生成学习卡片，费用从你自己的账号扣。')+
-      ' <button type="button" class="btn ghost sm" data-acct>'+(acct?'账号设置':'登录')+'</button></li>'+
+      ' <button type="button" class="lnk" data-acct>'+(acct?'账号设置':'登录')+'</button></li>'+
     '<li><b>添加文档</b>：点侧栏底部的「新建」（或按 <kbd>N</kbd>），选一个文件、给一个文章网址，或者粘贴文本；也可以直接把文件拖进页面。</li>'+
     '<li><b>阅读</b>：译好的段落会先显示；选中文字可以高亮、查词、让 AI 解释，耳机按钮可以本地朗读。</li></ol>';
   var rec=Object.keys(progress).filter(docExists).sort(function(a,b){ return (progress[b].at||0)-(progress[a].at||0); }).slice(0,6);
@@ -195,7 +195,7 @@ function startReview(pane,queue){
   var box=pane.querySelector('#vc-review'), list=pane.querySelector('.vc-list'); box.hidden=false; list.hidden=true;
   var i=0;
   function card(){
-    if(i>=queue.length){ box.innerHTML='<div class="rv-card done"><p class="rv-w">完成！</p><p class="rv-s">本轮复习了 '+queue.length+' 个词。</p><button type="button" class="btn primary sm" id="rv-end">回到列表</button></div>'; box.querySelector('#rv-end').addEventListener('click',function(){ setKeepScrollOnce(true); show('view:vocab'); }); return; }
+    if(i>=queue.length){ box.innerHTML='<div class="rv-card done"><p class="rv-w">本轮完成</p><p class="rv-s">本轮复习了 '+queue.length+' 个词。</p><button type="button" class="btn primary sm" id="rv-end">回到列表</button></div>'; box.querySelector('#rv-end').addEventListener('click',function(){ setKeepScrollOnce(true); show('view:vocab'); }); return; }
     var k=queue[i], v=vocab[k]; if(!v){ i++; return card(); }
     var ex=v.ex?esc(v.ex).replace(new RegExp('\\b('+String(v.w||'').replace(/[^A-Za-z'-]/g,'')+')\\b','i'),'<b>$1</b>'):'';
     box.innerHTML='<div class="rv-card"><p class="rv-n">'+(i+1)+' / '+queue.length+'</p><p class="rv-w">'+esc(v.lemma||v.w)+'</p>'+(ex?'<p class="rv-ex">'+ex+'</p>':'')+

@@ -41,7 +41,7 @@ export function docEnd(pane,id){
   var old=pane.querySelector('.doc-end'); if(old) old.remove();
   var body=pane.querySelector('.docbody'); if(!body) return;
   var p=progress[id]||{}, end=el('div','doc-end');
-  end.innerHTML=p.done?'<span>已读完 ✓</span>':'<span>读完了？</span>';
+  end.innerHTML=p.done?'<span>已读完</span>':'<span>读完了？</span>';
   var b=el('button','btn ghost sm',p.done?'标记为未读':'标记为已读'); b.type='button';
   b.addEventListener('click',function(){ markDone(id,!p.done); });
   end.appendChild(b);

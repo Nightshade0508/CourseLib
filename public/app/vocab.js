@@ -49,7 +49,7 @@ function lookupWord(word,rect,para){
       if(vocab[lk]) return;
       var rec={w:word,lemma:o.lemma,pos:o.pos,ipa:o.ipa,def:o.def,zh:o.zh,note:o.note,ex:ex,doc:current,at:Date.now(),box:0,due:Date.now()};
       vocab[lk]=rec; if(db) db.doc('vocab/'+lk).set(rec).catch(noop); else lsSet('vocab',JSON.stringify(vocab));
-      addB.textContent='已加入 ✓'; addB.disabled=true; renderNav();
+      addB.textContent='已在生词本'; addB.disabled=true; renderNav();
     },!have);
     if(have) addB.disabled=true;
     if(window.speechSynthesis) aiFootBtn(card,'发音',function(){ speakWord(o.lemma||word); });
