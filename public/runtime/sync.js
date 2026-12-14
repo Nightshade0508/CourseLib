@@ -7,7 +7,7 @@ import { createSync } from './lib/sync-core.js';
 
 // A few settings are part of what a reader has built up, so they travel with the account as one record:
 // vocabulary level, learning-mode choices and the reading statistics.
-var PREF_KEYS=['ptl:vlevel','ptl:vauto','ptl:learn','ptl:learn-stats'], PREF_PATH='prefs/learning';
+var PREF_KEYS=['ptl:vlevel','ptl:vauto','ptl:learn','ptl:learn-stats','ptl:read-log'], PREF_PATH='prefs/learning';
 function prefsNow(){
   var o={};
   try{ PREF_KEYS.forEach(function(k){ var v=localStorage.getItem(k); if(v!=null) o[k]=v; }); }catch(e){}

@@ -12,3 +12,5 @@ export function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 
 export function noop(){}
+// anonymous usage counts for the site owner (runtime/usage.js): nothing is sent unless the visitor agreed
+export function count(k,n){ try{ if(window.PTL&&PTL.usage) PTL.usage.bump(k,n); }catch(e){} }

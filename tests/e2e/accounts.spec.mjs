@@ -1,11 +1,12 @@
 // Accounts and cloud sync, against the Firebase emulators: real sign-up, real security rules, real sync between
 // two browser profiles standing in for two devices.
 import { test, expect, openApp, mockAI, fakeBrowserTranslator, pasteArticle, waitTranslated, zh, en,
-  useAccounts, newEmail, signUp, signIn, signedIn, syncNow, cloudRecords, EMULATORS } from './helpers.mjs';
+  useAccounts, newEmail, signUp, signIn, signedIn, syncNow, cloudRecords, EMULATORS, returningVisitor } from './helpers.mjs';
 
 async function newDevice(browser) {
   const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 } });
   const page = await ctx.newPage();
+  await returningVisitor(page);
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.route(/fonts\./, (r) => r.fulfill({ status: 200, body: '' }));

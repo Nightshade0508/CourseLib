@@ -16,6 +16,8 @@ import { setLearnMode } from './learn.js';
 import { inFocus, setFocus } from './focus.js';
 import { exportBackup, importBackup, lastBackup } from './backup.js';
 import { showShortcuts } from './side-menus.js';
+import { askUsage, startTour } from './tour.js';
+import { ownerOn } from './owner.js';
 
 export var cmdk=null;
 function clickSeg(sel,attr,val){ var b=document.querySelector(sel+' button[data-'+attr+'="'+val+'"]'); if(b) b.click(); }
@@ -27,6 +29,8 @@ function cmdkActions(){
   a('跳转','生词本','book',function(){ show('view:vocab'); });
   if(db){
     a('跳转','文库','grid',function(){ show('view:library'); },'全部读物，按文件夹浏览');
+    a('跳转','学习数据','chart',function(){ show('view:stats'); },'阅读时间、读过的段落、生词复习进度');
+    if(ownerOn) a('跳转','站长统计','users',function(){ show('view:owner'); },'同意统计的访客的匿名计数');
     a('新建','添加文档 · 文件','upload',function(){ uploadPdf(); },'PDF、Word、TXT、Markdown、HTML','N');
     a('新建','添加文档 · 网址','link',function(){ importUrl(); },'粘贴文章网址，自动读取正文并翻译');
     a('新建','找资料','search',function(){ addDoc('find'); },'搜索公版书和开放获取论文，导入并翻译');
@@ -55,8 +59,10 @@ function cmdkActions(){
     if(me) a('账号与数据','立即同步','sync',function(){ PTL.sync.now(); },PTL.sync.text());
   }
   a('账号与数据','AI 服务','key',function(){ PTL.openAccount(); },acc?acc.label:'未连接 · 用免费翻译');
+  if(PTL.accounts&&PTL.usage) a('账号与数据','匿名使用统计','chart',function(){ askUsage(true); },PTL.usage.consent()==='yes'?'已允许':'未允许');
   a('账号与数据','导出备份','download',exportBackup,lastBackup());
   a('账号与数据','从备份恢复','archive',importBackup);
+  a('帮助','新手引导','home',function(){ startTour(); },'一步步认识这个网站');
   a('帮助','键盘快捷键','spark',showShortcuts,'','?');
   return A;
 }

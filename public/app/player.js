@@ -1,6 +1,6 @@
 // The player: play / pause across both engines, language switch, start from a selection.
 import './kokoro-engine.js';
-import { lsSet, noop } from './util.js';
+import { count, lsSet, noop } from './util.js';
 import { curPane, hideSelbar, offsetIn } from './annotations.js';
 import {
   buildQueue, cumTimes, ensureQueue, fillVoices, firstVisible, follow, plLangBtns, plPlay, plRate,
@@ -29,6 +29,7 @@ function play(){ if(useKokoro()) kkResume(); else sysPlay(); }
 function openPlayer(){
   if(!tts.open){
     tts.open=true; player.classList.remove('out'); player.hidden=false; document.body.classList.add('tts-open');
+    count('tts');
     document.getElementById('ttsopen').classList.add('on');
   }
   ensureQueue(); fillVoices(); status(); ttsPaint();

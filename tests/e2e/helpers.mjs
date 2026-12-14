@@ -1,5 +1,6 @@
 // Shared fixtures for the browser tests.
 //  - every page blocks web fonts and fails the test on any uncaught page error or console error
+//  - every page starts as a returning visitor (option firstVisit: the tour and the statistics question)
 //  - mockAI(): answers api.anthropic.com the way the app's prompts expect (title, translation, lookup)
 //  - fakeBrowserTranslator(): stands in for Chrome's built-in Translator so free translation needs no model
 import { test as base, expect } from '@playwright/test';
@@ -7,7 +8,12 @@ import { test as base, expect } from '@playwright/test';
 export { expect };
 
 export const test = base.extend({
-  page: async ({ page }, use) => {
+  // false (the default): the page starts as for a returning visitor, with the first-visit tour seen and the
+  // anonymous-statistics question answered "no", so neither covers what a test clicks.
+  // test.use({ firstVisit: true }) shows both.
+  firstVisit: [false, { option: true }],
+  page: async ({ page, firstVisit }, use) => {
+    if (!firstVisit) await returningVisitor(page);
     const errors = [];
     page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
     page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
@@ -18,6 +24,17 @@ export const test = base.extend({
     expect(bad, 'the page logged errors').toEqual([]);
   },
 });
+
+// A visitor who has seen the tour and said no to anonymous statistics (unless the test set either itself).
+// For pages made with browser.newContext(), which the fixture above does not cover.
+export async function returningVisitor(page) {
+  await page.addInitScript(() => {
+    try {
+      if (!localStorage.getItem('ptl:tour-done')) localStorage.setItem('ptl:tour-done', '1');
+      if (!localStorage.getItem('ptl:usage')) localStorage.setItem('ptl:usage', 'no');
+    } catch (e) { /* storage blocked */ }
+  });
+}
 
 function sse(text) {
   const ev = (t, d) => `event: ${t}\ndata: ${JSON.stringify(d)}\n\n`;

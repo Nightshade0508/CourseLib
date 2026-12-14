@@ -1,6 +1,6 @@
 // Upload dialog and the job that reads, names and stores a PDF.
 import './doc-store.js';
-import { el, icon } from './util.js';
+import { count, el, icon } from './util.js';
 import { current, db, folderList, setCurrent, userDocs } from './state.js';
 import { setKeepScrollOnce, show } from './show.js';
 import { modal } from './modal.js';
@@ -64,7 +64,7 @@ export function startPdfJob(file,folder,tier,extra){
   var meta={title:stem,zh:'',author:'',folder:folder,format:'pdf',status:'reading',n:0,done:0,tier:tier,
     src:{name:file.name,size:file.size,pages:0},order:Date.now()/1e6,created:new Date().toISOString(),beat:Date.now(),renamed:false,glossary:[]};
   if(extra) Object.keys(extra).forEach(function(k){ meta[k]=extra[k]; });
-  userDocs[id]=meta;
+  userDocs[id]=meta; count(meta.src&&meta.src.kind==='find'?'add_find':'add_file');
   db.doc('docs/'+id).set(meta).then(function(){
     return extractPdf(file,function(i,n){ setStat(id,{status:'reading',read:i+'/'+n}); });
   }).then(function(r){

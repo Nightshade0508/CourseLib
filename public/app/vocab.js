@@ -1,6 +1,6 @@
 // Word lookup and 生词本 with spaced review.
 import './selection.js';
-import { el, esc, lsSet, noop } from './util.js';
+import { count, el, esc, lsSet, noop } from './util.js';
 import { current, db } from './state.js';
 import { renderNav } from './nav.js';
 import { hideSelbar, selbar, updateSelbarBase } from './annotations.js';
@@ -21,6 +21,7 @@ function sentenceAround(text,word){
 }
 function lookupWord(word,rect,para){
   word=word.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); if(!word||word.length<2) return;
+  count('lookups');
   hideSelbar();
   var ex=sentenceAround(para||'',word);
   var card=openAiCard('查词',rect), body=card.querySelector('.ai-body');
@@ -49,6 +50,7 @@ function lookupWord(word,rect,para){
       if(vocab[lk]) return;
       var rec={w:word,lemma:o.lemma,pos:o.pos,ipa:o.ipa,def:o.def,zh:o.zh,note:o.note,ex:ex,doc:current,at:Date.now(),box:0,due:Date.now()};
       vocab[lk]=rec; if(db) db.doc('vocab/'+lk).set(rec).catch(noop); else lsSet('vocab',JSON.stringify(vocab));
+      count('words_added');
       addB.textContent='已在生词本'; addB.disabled=true; renderNav();
     },!have);
     if(have) addB.disabled=true;

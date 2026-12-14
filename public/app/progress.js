@@ -1,10 +1,10 @@
 // Reading progress per document.
 import './views.js';
-import { el, lsGet, lsSet, noop } from './util.js';
+import { count, el, lsGet, lsSet, noop } from './util.js';
 import { current, db } from './state.js';
 import { navRoot, renderNav } from './nav.js';
 import { curPane } from './annotations.js';
-import { docHeadActions } from './study.js';
+import { docHeadActions, todayISO } from './study.js';
 
 export var progress={}, progDirty={}, progT=0;
 try{ var _pl=JSON.parse(lsGet('progress','{}')); if(_pl&&typeof _pl==='object') progress=_pl; }catch(e){}
@@ -30,6 +30,24 @@ function schedSaveProg(){
     updateNavProgress();
   },1500);
 }
+// Reading time: every 15 s that a document is open, the page is visible and the reader did something in the last
+// two minutes (scrolled, typed, pointed, listened) counts. Stored per day and document in ptl:read-log, kept 400 days.
+export var readLog={};
+try{ var _rl=JSON.parse(lsGet('read-log','{}')); if(_rl&&typeof _rl==='object') readLog=_rl; }catch(e){}
+var TICK=15, lastAct=Date.now(), minuteSec=0;
+['scroll','wheel','keydown','pointerdown','pointermove','touchstart'].forEach(function(ev){ window.addEventListener(ev,function(){ lastAct=Date.now(); },{passive:true}); });
+setInterval(function(){
+  if(document.hidden||!current||/^view:/.test(current)) return;
+  var listening=document.body.classList.contains('tts-open')&&document.querySelector('#plplay.on, #plplay[aria-label="暂停"]');
+  if(Date.now()-lastAct>120000&&!listening) return;
+  var d=todayISO(), day=readLog[d]||(readLog[d]={});
+  day[current]=(day[current]||0)+TICK;
+  minuteSec+=TICK; if(minuteSec>=60){ minuteSec-=60; count('read_min'); }
+  var keys=Object.keys(readLog).sort(); while(keys.length>400) delete readLog[keys.shift()];
+  lsSet('read-log',JSON.stringify(readLog));
+},TICK*1000);
+// the account brought reading time from another device (runtime/sync.js)
+window.addEventListener('ptl:prefs',function(){ try{ var r=JSON.parse(lsGet('read-log','{}')); if(r&&typeof r==='object') readLog=r; }catch(e){} });
 var scrollRaf=0;
 window.addEventListener('scroll',function(){ if(scrollRaf) return; scrollRaf=requestAnimationFrame(function(){ scrollRaf=0; trackProgress(); }); },{passive:true});
 function markDone(id,done){

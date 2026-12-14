@@ -13,10 +13,12 @@ import { pdfMetaChanged, updatePdfStat } from './doc-render.js';
 import { setVocab } from './vocab.js';
 import { invalidateIndex } from './views.js';
 import { progress, updateNavProgress } from './progress.js';
+import { tourAuto } from './tour.js';
 
 try{ var _lv=JSON.parse(lsGet('vocab','{}')); if(_lv&&typeof _lv==='object') setVocab(_lv); }catch(e){}
 if(!(window.claude && window.claude.use)) setDbReady(true);
 renderNav(); show(current);
+tourAuto();
 window.addEventListener('ptl:account',function(){ if(current==='view:home'){ setKeepScrollOnce(true); show('view:home'); } else if(userDocs[current]&&userDocs[current].format==='pdf') updatePdfStat(current); });
 
 if(window.claude && window.claude.use){

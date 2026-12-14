@@ -1,6 +1,6 @@
 // Highlights, underlines and bold: stored per document, painted over the text.
 import './outline.js';
-import { lsGet, lsSet, noop } from './util.js';
+import { count, lsGet, lsSet, noop } from './util.js';
 import { current, db } from './state.js';
 import { ttsPaint } from './tts.js';
 import { ttsFromSelection } from './player.js';
@@ -88,7 +88,7 @@ export function renderMarks(){
   ttsPaint();
 }
 function newId(){ return 'm'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
-export function putMark(rec){ var id=newId(); marks[id]=rec; if(db&&!marksLocal) db.doc('marks/'+id).set(rec).catch(noop); }
+export function putMark(rec){ var id=newId(); marks[id]=rec; count('marks'); if(db&&!marksLocal) db.doc('marks/'+id).set(rec).catch(noop); }
 export function delMark(id){ delete marks[id]; if(db&&!marksLocal) db.doc('marks/'+id).delete().catch(noop); }
 export function copy(m,o){ var r={}; for(var k in m) r[k]=m[k]; for(var j in o) r[j]=o[j]; return r; }
 function subtract(b,s,e,types){

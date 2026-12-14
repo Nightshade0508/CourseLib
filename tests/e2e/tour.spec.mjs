@@ -44,7 +44,7 @@ test('every panel, view and menu opens without errors', async ({ page }) => {
   await page.keyboard.press('Escape');
 
   // views
-  for (const [name, text] of [['首页', '三步开始'], ['我的标注', '标注'], ['生词本', '生词']]) {
+  for (const [name, text] of [['首页', '我的书柜'], ['我的标注', '标注'], ['生词本', '生词']]) {
     await page.keyboard.press('Control+k');
     await page.keyboard.type(name);
     await page.keyboard.press('Enter');

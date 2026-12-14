@@ -1,4 +1,4 @@
-import { test, expect, openApp, mockAI, signInAI, pasteArticle, zh, waitTranslated } from './helpers.mjs';
+import { test, expect, openApp, mockAI, signInAI, pasteArticle, zh, waitTranslated, returningVisitor } from './helpers.mjs';
 
 test.beforeEach(async ({ page }) => { await signInAI(page); });
 
@@ -82,6 +82,7 @@ test('runtime: sample() streams text and parses JSON; db keeps Firestore-like do
 test('asking for AI while signed out opens the account dialog instead of failing silently', async ({ browser }) => {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
+  await returningVisitor(page);
   await page.route(/fonts\./, (r) => r.fulfill({ status: 200, body: '' }));
   await page.goto('./');
   await expect(page.locator('#newbtn')).toBeVisible();

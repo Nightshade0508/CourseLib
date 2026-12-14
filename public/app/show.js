@@ -1,6 +1,6 @@
 // Show a document or a view in the reading pane.
 import './nav.js';
-import { esc, lsSet } from './util.js';
+import { count, esc, lsSet } from './util.js';
 import { setSide } from './sidebar.js';
 import { renderDocBody } from './renderers.js';
 import { BUILTIN_DOCS, current, folderList, placement, setCurrent, userDocs } from './state.js';
@@ -43,6 +43,7 @@ function ensureDoc(id){
   });
 }
 function showBase(id){
+  if(id!==current&&(id==='view:library'||id==='view:stats')) count(id==='view:library'?'view_library':'view_stats');
   setCurrent(id); lsSet('doc',id);
   var bf=null;
   BUILTIN_DOCS.forEach(function(d){ if(d.id===id) bf=(placement[id]||{}).folder||d.course; });

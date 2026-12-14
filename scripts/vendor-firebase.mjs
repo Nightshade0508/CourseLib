@@ -18,7 +18,7 @@ await build({
       } from 'firebase/auth';
       export {
         getFirestore, connectFirestoreEmulator, collection, doc, query, orderBy, limit, startAfter, getDocs, writeBatch,
-        serverTimestamp, documentId, Timestamp,
+        serverTimestamp, documentId, Timestamp, setDoc, getDoc, increment, where,
       } from 'firebase/firestore/lite';
     `,
   },

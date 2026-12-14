@@ -1,6 +1,6 @@
 // Learning mode: hide the Chinese of paragraphs the reader can probably manage.
 import './align.js';
-import { lsGet, lsSet } from './util.js';
+import { count, lsGet, lsSet } from './util.js';
 import { curPane } from './annotations.js';
 import { toast } from './citations.js';
 import { todayISO } from './study.js';
@@ -58,12 +58,13 @@ export function learnRefresh(pane){
   if(HL_OK) CSS.highlights.delete('unk');
   unkHL=null;
   if(learnIO){ learnIO.disconnect(); learnIO=null; }
-  if(!pane||!learnOn()) return;
+  if(!pane||pane.id==='viewpane') return;
   var units=learnUnits(pane);
   var go=function(){
-    if(pane!==curPane()||!learnOn()) return;
+    if(pane!==curPane()) return;
     var smart=learnSmart();
-    units.forEach(function(u){ u.zh.classList.toggle('ez',!smart||!unitInfo(u.en).hard); });
+    // paragraphs are counted in every mode (学习数据); hiding and underlining only in 学
+    if(learnOn()) units.forEach(function(u){ u.zh.classList.toggle('ez',!smart||!unitInfo(u.en).hard); });
     if(HL_OK&&smart){ unkHL=new Highlight(); CSS.highlights.set('unk',unkHL); }
     learnIO=new IntersectionObserver(onUnitView,{rootMargin:'300px 0px'});
     units.forEach(function(u){ u.unit._lu=u; learnIO.observe(u.unit); });
@@ -75,7 +76,7 @@ function onUnitView(entries){
   entries.forEach(function(en){
     var u=en.target._lu; if(!u) return;
     if(en.isIntersecting){
-      if(unkHL&&!u.marked){ u.marked=true; unitInfo(u.en).unk.forEach(function(s){ try{ unkHL.add(textRange(u.en,s[0],s[1])); }catch(e){} }); }
+      if(unkHL&&learnOn()&&!u.marked){ u.marked=true; unitInfo(u.en).unk.forEach(function(s){ try{ unkHL.add(textRange(u.en,s[0],s[1])); }catch(e){} }); }
       viewT.set(u.unit,Date.now());
     } else if(en.boundingClientRect.bottom<0&&!seenUnits.has(u.unit)){
       // scrolled past: count it as read (if it was on screen long enough)
@@ -84,14 +85,17 @@ function onUnitView(entries){
     }
   });
 }
-// reading statistics: per day, paragraphs read and how many of them without looking at the Chinese
+// reading statistics, per day: r = paragraphs read, m = of those read in 学, a = read in 学 without looking at the Chinese
+// (days from before every mode was counted have no m: there r was the 学 count)
 var LSTAT={days:{},win:{e:0,r:0}};
 try{ var _ls=JSON.parse(lsGet('learn-stats','null')); if(_ls&&_ls.days) LSTAT={days:_ls.days,win:_ls.win||{e:0,r:0}}; }catch(e){}
 function learnCount(u){
-  var hidden=u.zh.classList.contains('ez'), revealed=u.zh.classList.contains('reveal'), d=todayISO();
-  var day=LSTAT.days[d]||(LSTAT.days[d]={r:0,a:0}); day.r++; if(hidden&&!revealed) day.a++;
+  var on=learnOn(), hidden=on&&u.zh.classList.contains('ez'), revealed=u.zh.classList.contains('reveal'), d=todayISO();
+  var day=LSTAT.days[d]||(LSTAT.days[d]={r:0,m:0,a:0}); day.r++;
+  count('paras'); if(on) count('paras_learn');
+  if(on){ day.m=(day.m||0)+1; if(hidden&&!revealed) day.a++; }
   if(learnSmart()&&hidden){ LSTAT.win.e++; if(revealed) LSTAT.win.r++; adaptLevel(); }
-  var keys=Object.keys(LSTAT.days).sort(); while(keys.length>60) delete LSTAT.days[keys.shift()];
+  var keys=Object.keys(LSTAT.days).sort(); while(keys.length>400) delete LSTAT.days[keys.shift()];
   lsSet('learn-stats',JSON.stringify(LSTAT));
   renderLearnStat();
 }
@@ -106,7 +110,7 @@ function adaptLevel(){
 function setLevel(lv){ LEARN.level=lv; lsSet('vlevel',String(lv)); renderLearnPanel(); keepPlace(function(){ learnRefresh(); }); }
 function weekRate(from,to){
   var r=0,a=0;
-  Object.keys(LSTAT.days).forEach(function(d){ var age=(Date.parse(todayISO())-Date.parse(d))/864e5; if(age>=from&&age<to){ r+=LSTAT.days[d].r; a+=LSTAT.days[d].a; } });
+  Object.keys(LSTAT.days).forEach(function(d){ var age=(Date.parse(todayISO())-Date.parse(d))/864e5, x=LSTAT.days[d]; if(age>=from&&age<to){ r+=x.m!=null?x.m:x.r; a+=x.a; } });
   return r?{pct:Math.round(a/r*100),n:r}:null;
 }
 function renderLearnStat(){

@@ -1,0 +1,58 @@
+{
+ "_comment": "Sample book for new readers. English: Francis Bacon, \"Of Studies\", Essays (1625), public domain; the one long paragraph is split into eight for reading. Chinese: an original translation made for this site.",
+ "title": "Of Studies",
+ "zh": "论学习 · 培根《随笔集》",
+ "author": "Francis Bacon",
+ "mla": "Bacon, Francis. “Of Studies.” Essays, 1625.",
+ "citeA": "(Bacon)",
+ "items": [
+  {
+   "k": "p",
+   "p": 1,
+   "en": "Studies serve for delight, for ornament, and for ability. Their chief use for delight, is in privateness and retiring; for ornament, is in discourse; and for ability, is in the judgment, and disposition of business. For expert men can execute, and perhaps judge of particulars, one by one; but the general counsels, and the plots and marshalling of affairs, come best, from those that are learned.",
+   "zh": "求学有三种用处：带来乐趣，增添风采，培养才干。乐趣主要在独自闲处的时候；风采显露在与人谈论之中；才干则体现在判断和处理事务上。有经验的人能把事情办好，或许也能对具体问题逐一作出判断；但全局的筹划、事务的谋划与安排，最好还是出自有学问的人。"
+  },
+  {
+   "k": "p",
+   "p": 1,
+   "en": "To spend too much time in studies is sloth; to use them too much for ornament, is affectation; to make judgment wholly by their rules, is the humor of a scholar. They perfect nature, and are perfected by experience: for natural abilities are like natural plants, that need proyning, by study; and studies themselves, do give forth directions too much at large, except they be bounded in by experience.",
+   "zh": "在书本上耗费太多时间，是懒惰；过分拿学问来装点门面，是做作；凡事全凭书上的规则下判断，是书呆子的习气。学问能让天性更完善，而学问本身又要靠经验来完善：天生的才能好比野生的草木，需要用学习来修剪；而书本给出的指引又往往过于空泛，要用经验加以约束才行。"
+  },
+  {
+   "k": "p",
+   "p": 1,
+   "en": "Crafty men contemn studies, simple men admire them, and wise men use them; for they teach not their own use; but that is a wisdom without them, and above them, won by observation. Read not to contradict and confute; nor to believe and take for granted; nor to find talk and discourse; but to weigh and consider.",
+   "zh": "狡黠的人看不起学问，单纯的人崇拜学问，明智的人运用学问；因为学问并不教人怎样使用它自己，那是一种在学问之外、又高于学问的智慧，只能从观察中得来。读书不是为了反驳和驳倒别人，不是为了轻信和盲从，也不是为了找些谈资，而是为了掂量和思考。"
+  },
+  {
+   "k": "p",
+   "p": 1,
+   "en": "Some books are to be tasted, others to be swallowed, and some few to be chewed and digested; that is, some books are to be read only in parts; others to be read, but not curiously; and some few to be read wholly, and with diligence and attention. Some books also may be read by deputy, and extracts made of them by others; but that would be only in the less important arguments, and the meaner sort of books, else distilled books are like common distilled waters, flashy things.",
+   "zh": "有的书尝一尝就够了，有的书可以囫囵吞下，只有少数的书需要细细咀嚼、慢慢消化。也就是说，有的书只需读其中几部分；有的书可以读完，但不必深究；只有少数的书值得从头读到尾，而且要勤勉专注地读。有些书也可以请别人代读，由别人做出摘要；但这只适用于不太重要的题目和次一等的书，否则，被提炼过的书就像寻常的蒸馏水一样，寡淡无味。"
+  },
+  {
+   "k": "p",
+   "p": 1,
+   "en": "Reading maketh a full man; conference a ready man; and writing an exact man. And therefore, if a man write little, he had need have a great memory; if he confer little, he had need have a present wit: and if he read little, he had need have much cunning, to seem to know, that he doth not.",
+   "zh": "读书让人丰富，交谈让人敏捷，写作让人严谨。所以，一个人如果很少动笔，就得有极好的记性；如果很少与人交谈，就得有随机应变的头脑；如果很少读书，就得有不少机巧，才能把自己不知道的东西装作知道。"
+  },
+  {
+   "k": "p",
+   "p": 1,
+   "en": "Histories make men wise; poets witty; the mathematics subtle; natural philosophy deep; moral grave; logic and rhetoric able to contend. Abeunt studia in mores.",
+   "zh": "历史让人睿智，诗歌让人灵巧，数学让人精细，自然哲学让人深刻，道德哲学让人庄重，逻辑与修辞让人善于论辩。所学终将化为性情（拉丁语：Abeunt studia in mores）。"
+  },
+  {
+   "k": "p",
+   "p": 1,
+   "en": "Nay, there is no stond or impediment in the wit, but may be wrought out by fit studies; like as diseases of the body, may have appropriate exercises. Bowling is good for the stone and reins; shooting for the lungs and breast; gentle walking for the stomach; riding for the head; and the like.",
+   "zh": "不仅如此，头脑里的任何阻滞和障碍，都可以用合适的学习来疏通，就像身体的疾病可以用相应的锻炼来调理。滚球有益于结石和肾脏，射箭有益于肺和胸，缓步慢走有益于肠胃，骑马有益于头脑，诸如此类。"
+  },
+  {
+   "k": "p",
+   "p": 1,
+   "en": "So if a man's wit be wandering, let him study the mathematics; for in demonstrations, if his wit be called away never so little, he must begin again. If his wit be not apt to distinguish or find differences, let him study the Schoolmen; for they are cymini sectores. If he be not apt to beat over matters, and to call up one thing to prove and illustrate another, let him study the lawyers' cases. So every defect of the mind, may have a special receipt.",
+   "zh": "所以，一个人如果心思散漫，就让他学数学，因为做证明时，只要稍一分神，就得从头再来。如果他不善于辨别、看不出事物之间的差异，就让他读经院哲学家的书，因为他们是“连孜然籽都要剖开的人”（拉丁语：cymini sectores）。如果他不善于反复推敲，不善于援引一件事来证明和说明另一件事，就让他研读律师的案例。如此说来，心智的每一种缺陷，都可以有一剂专门的药方。"
+  }
+ ]
+}

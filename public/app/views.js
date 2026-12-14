@@ -1,6 +1,6 @@
 // Home, notes, vocabulary, search and other full-page views.
 import './vocab.js';
-import { MAC, el, esc, lsGet, lsSet, noop } from './util.js';
+import { count, el, esc, lsGet, lsSet, MAC, noop } from './util.js';
 import { renderDocBody } from './renderers.js';
 import { BUILTIN_DOCS, current, db, docsIn, folderList, placement, userDocs } from './state.js';
 import { fetchDocJson, setKeepScrollOnce, show } from './show.js';
@@ -17,12 +17,17 @@ import { speakWord, vocab } from './vocab.js';
 import { progress } from './progress.js';
 import { openCmdk } from './palette.js';
 import { viewLibrary } from './library.js';
+import { viewStats } from './insights.js';
+import { viewShelf } from './bookshelf.js';
+import { ownerOn, viewOwner } from './owner.js';
 
 var searchQ='';
 export function setSearchQ(v){ return searchQ=v; }
 export function renderView(id,pane){
-  if(id==='view:home') return viewHome(pane);
+  if(id==='view:home') return viewShelf(pane);
   if(id==='view:library') return viewLibrary(pane);
+  if(id==='view:stats') return viewStats(pane);
+  if(id==='view:owner') return viewOwner(pane);
   if(id==='view:notes') return viewNotes(pane);
   if(id==='view:vocab') return viewVocab(pane);
   if(id==='view:search') return viewSearch(pane);
@@ -42,32 +47,6 @@ export function storageNote(){
   if(u) return '已登录 '+esc(u.email||'')+'：读物、标注和生词会自动同步到你的账号，换设备登录就能接着读。';
   if(P.accounts) return '现在没有登录：文档、标注和生词只保存在这台设备的浏览器里。在侧栏底部登录后，会自动存到云端并在你的设备之间同步。';
   return '文档、标注和生词保存在这台设备的浏览器里，换设备或清除浏览器数据后不会保留，建议定期在侧栏「⋯ → 导出备份」。';
-}
-function viewHome(pane){
-  var acct=window.PTL&&PTL.account&&PTL.account();
-  var h=vHead('首页','中英对照阅读库 · 上传、翻译、精读','Parallel Text Library');
-  h+='<div class="docbody vbody">';
-  h+='<h2>Getting started<span class="zh">三步开始</span></h2><ol class="v-steps">'+
-    '<li><b>AI 账号（可选）</b>：'+(acct?'已登录 '+esc(acct.label)+'。':'不登录也能用免费翻译和查词；登录后译文更准确，还能让 AI 解释段落、生成学习卡片，费用从你自己的账号扣。')+
-      ' <button type="button" class="lnk" data-acct>'+(acct?'账号设置':'登录')+'</button></li>'+
-    '<li><b>添加文档</b>：点侧栏底部的「新建」（或按 <kbd>N</kbd>），选一个文件、给一个文章网址，或者粘贴文本；也可以直接把文件拖进页面。</li>'+
-    '<li><b>阅读</b>：译好的段落会先显示；选中文字可以高亮、查词、让 AI 解释，耳机按钮可以本地朗读。</li></ol>';
-  var rec=Object.keys(progress).filter(docExists).sort(function(a,b){ return (progress[b].at||0)-(progress[a].at||0); }).slice(0,6);
-  if(rec.length){
-    h+='<h2>Continue reading<span class="zh">最近在读</span></h2><ul class="v-list">'+rec.map(function(id){ var m=docMeta(id); return '<li><button type="button" class="v-doc" data-open="'+esc(id)+'"><span class="v-t">'+esc(m.title)+'</span>'+progBar(id)+'</button></li>'; }).join('')+'</ul>';
-  }
-  var nDocs=Object.keys(userDocs).length;
-  if(nDocs) h+='<p class="v-tip"><button type="button" class="btn ghost sm" data-open="view:library">打开文库（'+nDocs+' 篇）</button></p>';
-  var due=Object.keys(vocab).filter(function(k){ return (vocab[k].due||0)<=Date.now(); }).length;
-  if(due) h+='<p class="v-tip"><button type="button" class="btn ghost sm" data-open="view:vocab">复习生词（'+due+' 个到期）</button></p>';
-  var samples=BUILTIN_DOCS.filter(function(d){ return docExists(d.id); });
-  if(samples.length){
-    h+='<h2>Sample texts<span class="zh">示例读物</span></h2><ul class="v-list">'+samples.map(function(d){ var m=docMeta(d.id); return '<li><button type="button" class="v-doc" data-open="'+esc(d.id)+'"><span class="v-t">'+esc(m.title)+'</span>'+progBar(d.id)+'</button></li>'; }).join('')+'</ul>';
-  }
-  h+='<p class="v-src">'+storageNote()+'按 <kbd>'+(MAC?'⌘':'Ctrl')+'</kbd> <kbd>K</kbd> 可以随时搜索和执行命令。</p></div>';
-  pane.innerHTML=h;
-  wireViewLinks(pane);
-  var ab=pane.querySelector('[data-acct]'); if(ab) ab.addEventListener('click',function(){ PTL.openAccount(); });
 }
 function wireViewLinks(pane){
   [].slice.call(pane.querySelectorAll('[data-open]')).forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.open); }); });
@@ -214,6 +193,7 @@ function startReview(pane,queue){
     else if(g==='hard'){ b=Math.max(1,b); v.due=Date.now()+BOX[b]*864e5; }
     else { b=Math.min(7,b+1); v.due=Date.now()+BOX[b]*864e5; }
     v.box=b; if(db) db.doc('vocab/'+k).update({box:b,due:v.due}).catch(noop);
+    count('reviews');
     i++; card();
   }
   card();
@@ -290,8 +270,10 @@ export function navTools(){
 function navToolItems(wrap){
   var due=Object.keys(vocab).filter(function(k){ return (vocab[k].due||0)<=Date.now(); }).length;
   var nm=Object.keys(marks).filter(function(k){ return marks[k]&&marks[k].d; }).length;
-  [['view:home','home','首页',''],['view:library','grid','文库',''],['view:notes','note','我的标注',nm?String(nm):''],['view:vocab','book','生词本',due?due+' 到期':(Object.keys(vocab).length?String(Object.keys(vocab).length):'')]].forEach(function(x){
-    var b=el('button','tool-item'+(current===x[0]?' on':'')); b.type='button';
+  var items=[['view:home','home','首页',''],['view:library','grid','文库',''],['view:stats','chart','学习数据',''],['view:notes','note','我的标注',nm?String(nm):''],['view:vocab','book','生词本',due?due+' 到期':(Object.keys(vocab).length?String(Object.keys(vocab).length):'')]];
+  if(ownerOn) items.push(['view:owner','users','站长统计','']);
+  items.forEach(function(x){
+    var b=el('button','tool-item'+(current===x[0]?' on':'')); b.type='button'; b.dataset.tool=x[0];
     b.innerHTML='<svg class="ic"><use href="#i-'+x[1]+'"></use></svg><span>'+x[2]+'</span>'+(x[3]?'<span class="ti-n">'+esc(x[3])+'</span>':'');
     b.addEventListener('click',function(){ show(x[0]); });
     wrap.appendChild(b);

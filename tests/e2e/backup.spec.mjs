@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { test, expect, openApp, mockAI, signInAI, pasteArticle, waitTranslated } from './helpers.mjs';
+import { test, expect, openApp, mockAI, signInAI, pasteArticle, waitTranslated, returningVisitor } from './helpers.mjs';
 
 test('a backup file restores documents and settings in a fresh browser, and never contains the AI key', async ({ page, browser }, testInfo) => {
   await signInAI(page);
@@ -23,6 +23,7 @@ test('a backup file restores documents and settings in a fresh browser, and neve
 
   const ctx = await browser.newContext();
   const p2 = await ctx.newPage();
+  await returningVisitor(p2);
   await p2.route(/fonts\./, (r) => r.fulfill({ status: 200, body: '' }));
   await p2.goto('./');
   await expect(p2.locator('#newbtn')).toBeVisible();

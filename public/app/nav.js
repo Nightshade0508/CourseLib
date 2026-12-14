@@ -7,6 +7,7 @@ import { docMenu, folderMenu } from './db-actions.js';
 import { dndFolder, dndItem, dragId, setNavDirty } from './organize.js';
 import { navTools } from './views.js';
 import { refreshLibrary } from './library.js';
+import { refreshShelf } from './bookshelf.js';
 import { progress } from './progress.js';
 
 export var navRoot=document.getElementById('nav');
@@ -68,4 +69,5 @@ export function renderNav(){
     navRoot.appendChild(n);
   }
   refreshLibrary();
+  refreshShelf();
 }

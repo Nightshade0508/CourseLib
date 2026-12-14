@@ -3,7 +3,7 @@
 // a book as one document per chapter in a folder of its own. Works that are not openly available are listed
 // with a link to their page only. The decisions (merge, rank, importable or not, chapters) are in lib/find.js.
 import './add-doc.js';
-import { esc, lsGet, lsSet, noop } from './util.js';
+import { count, esc, lsGet, lsSet, noop } from './util.js';
 import { db, folderList } from './state.js';
 import { modal, mroot, closeModal } from './modal.js';
 import { alertBox, folderOptions, slug } from './db-actions.js';
@@ -103,6 +103,7 @@ export function openFind(fid,preset){
 }
 
 function search(q,kind){
+  count('find_search');
   var run=++S.run, names=FOR_KIND[kind]||FOR_KIND.all, got=[];
   S.q=q; S.results=[]; S.state={};
   names.forEach(function(n){ S.state[n]='…'; });

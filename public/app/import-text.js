@@ -1,5 +1,6 @@
 // Word (.docx) files and pasted text → paragraphs → translation job.
 import './para-tools.js';
+import { count } from './util.js';
 import { current, db, setCurrent, userDocs } from './state.js';
 import { setKeepScrollOnce, show } from './show.js';
 import { slug } from './db-actions.js';
@@ -67,7 +68,7 @@ export function startItemsJob(name,folder,tier,kind,itemsP,extra,pm,opts){
   if(!opts.background) setCurrent(id);
   var meta=Object.assign({title:stem,zh:'',author:'',folder:folder,format:'pdf',status:'reading',n:0,done:0,tier:tier,
     src:{name:name,kind:kind},order:Date.now()/1e6,created:new Date().toISOString(),beat:Date.now(),renamed:false,glossary:[]},extra||{});
-  userDocs[id]=meta;
+  userDocs[id]=meta; count(kind==='url'?'add_url':kind==='paste'?'add_paste':kind==='find'||kind==='book'?'add_find':'add_file');
   return db.doc('docs/'+id).set(meta).then(function(){ return itemsP; }).then(function(items){
     if(!items.length) throw {code:'empty'};
     var data={items:items}; layoutChunks(data); pdfMem[id]=data;

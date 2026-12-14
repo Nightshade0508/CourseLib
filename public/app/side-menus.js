@@ -22,6 +22,7 @@ function moreMenu(anchor){
     {icon:'archive',label:'从备份恢复…',run:importBackup},
     {sep:1},
     {icon:'search',label:'搜索与命令',key:(MAC?'⌘':'Ctrl ')+'K',run:function(){ openCmdk(); }},
+    {icon:'home',label:'新手引导',run:function(){ window.dispatchEvent(new Event('ptl:tour')); }},
     {icon:'spark',label:'键盘快捷键',key:'?',run:showShortcuts},
     {icon:'book',label:'关于',run:showAbout}
   ]);

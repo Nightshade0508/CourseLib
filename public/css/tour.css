@@ -1,0 +1,31 @@
+/* ---------- 新手引导: the spotlight tour ---------- */
+.tour{position:fixed;inset:0;z-index:80}
+.tour.dim{background:rgba(20,22,20,.5)}
+.tour-hole{position:fixed;border-radius:12px;box-shadow:0 0 0 200vmax rgba(20,22,20,.5);outline:2px solid var(--accent);outline-offset:0;pointer-events:none;
+  transition:left .25s var(--ease),top .25s var(--ease),width .25s var(--ease),height .25s var(--ease)}
+.tour-card{position:fixed;width:min(360px,calc(100vw - 32px));padding:16px 20px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);font-family:var(--f-ui);
+  transition:left .25s var(--ease),top .25s var(--ease),opacity .15s var(--ease)}
+.tour-card.busy{opacity:.6}
+.tour-n{margin:0 0 4px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tour-n:empty{display:none}
+.tour-t{margin:0;font-family:var(--f-read);font-size:18px;font-weight:500;line-height:1.35;color:var(--ink)}
+.tour-b{margin:8px 0 0;font-size:14px;line-height:1.7;color:var(--ink-2)}
+.tour-act{display:flex;align-items:center;gap:8px;margin-top:16px}
+.tour-sp{flex:1}
+.tour-skip{border:0;background:none;padding:0;font:inherit;font-size:13px;color:var(--muted);cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.25em}
+.tour-skip:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.tour-hole,.tour-card{transition:none}}
+
+/* ---------- asking for anonymous usage counts ---------- */
+.consent{position:fixed;right:24px;bottom:24px;z-index:70;width:min(380px,calc(100vw - 32px));padding:16px 20px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);font-family:var(--f-ui);animation:hub-in .2s var(--ease)}
+.consent-t{margin:0;font-size:15px;font-weight:500;color:var(--ink)}
+.consent-b{margin:8px 0 0;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.consent-now{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.consent-act{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+@media (max-width:640px){.consent{right:16px;bottom:16px}}
+@media (prefers-reduced-motion:reduce){.consent{animation:none}}
+
+/* ---------- 站长统计 ---------- */
+.own-range{margin-bottom:16px}
+.own-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.own-col .ins-card{margin:0}
