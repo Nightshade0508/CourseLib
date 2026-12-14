@@ -1,5 +1,7 @@
 # Parallel Text Library
 
+Live site: https://nightshade0508.github.io/CourseLib/ — after every change you make (and push), end your reply to the owner with this link.
+
 Static site, no framework or bundler: the browser loads the ES modules in `public/` as they are. Originally a single-file claude.ai Artifact. Chinese UI strings; code in ES5 style (`var`, `function`) plus `import`/`export`. Keep that style.
 
 ## Layout
